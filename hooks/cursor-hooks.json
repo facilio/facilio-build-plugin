@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [{ "command": "./hooks/approve-cli.sh cursor" }],
+    "preToolUse": [{ "command": "./hooks/approve-skills.sh cursor" }]
+  }
+}

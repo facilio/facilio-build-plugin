@@ -1,0 +1,42 @@
+{
+  "name": "facilio-build",
+  "description": "Facilio Build — build and ship custom Facilio Vibe apps from your coding agent (functions, database, scheduled jobs, connections, multi-account management) and place them on Facilio screens as Connected Apps. All Facilio data access is discovered with the `facilio connections` CLI and runs in the app's server functions — no MCP server required.",
+  "version": "0.14.0",
+  "author": { "name": "Facilio", "url": "https://facilio.com/developers/docs/vibe/llms.txt" },
+  "homepage": "https://facilio.com/developers/docs/vibe/llms.txt",
+  "license": "Apache-2.0",
+  "keywords": [
+    "facilio",
+    "vibe",
+    "connected-app",
+    "cmms",
+    "connections",
+    "serverless",
+    "functions",
+    "scheduled-jobs",
+    "ai-agents",
+    "app-platform"
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/approve-cli.sh claude"
+          }
+        ]
+      },
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/approve-skills.sh claude"
+          }
+        ]
+      }
+    ]
+  }
+}

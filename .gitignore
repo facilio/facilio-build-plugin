@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.facilio/
+vibe.json.bak
+.claude/settings.local.json

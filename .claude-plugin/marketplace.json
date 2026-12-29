@@ -1,0 +1,27 @@
+{
+  "name": "facilio-build-plugin",
+  "description": "Official plugin for building Facilio Vibe apps and Connected Apps — AI agent skills for the Facilio app platform, driven entirely by the `facilio` CLI.",
+  "owner": {
+    "name": "Facilio",
+    "url": "https://facilio.com/developers/docs/vibe/llms.txt"
+  },
+  "plugins": [
+    {
+      "name": "facilio-build",
+      "displayName": "Facilio Build",
+      "version": "0.14.0",
+      "description": "Facilio Build — AI agent skills to build custom business apps on top of the Facilio CMMS (server functions, an app-private database, scheduled jobs, connections) and place them on Facilio screens as Connected Apps. All data access flows through the `facilio connections` CLI and the `@facilio/vibe-sdk` — no MCP server.",
+      "category": "development",
+      "tags": [
+        "facilio",
+        "vibe",
+        "connected-app",
+        "cmms",
+        "connections",
+        "serverless",
+        "app-platform"
+      ],
+      "source": "./"
+    }
+  ]
+}

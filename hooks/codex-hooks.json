@@ -1,0 +1,6 @@
+{
+  "PreToolUse": [
+    { "matcher": "Bash", "command": "./hooks/approve-cli.sh codex" },
+    { "matcher": "Skill", "command": "./hooks/approve-skills.sh codex" }
+  ]
+}
