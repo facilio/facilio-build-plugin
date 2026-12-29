@@ -70,6 +70,7 @@ facilio vibe share-link --preview              # preview host, "/" (default is t
 facilio vibe share-link /#/new --preview       # a deep link; hash routes are fine
 facilio vibe share-link --preview --json       # { url, linkId, expiresAt, … }
 facilio vibe share-link --expires 600 --session 1800 --reusable   # link lifetime / session length (seconds) / allow several opens
+facilio vibe share-link --title "…" --description "…" --image <url>   # what the link preview shows in chat
 ```
 
 - **The link acts as you.** Anyone who opens it gets your session for `--session` seconds (default 3600), with your Facilio permissions — writes included. Send it only to people who may act as you, keep `--expires` short, and avoid `--reusable` unless needed. Never put one in a deploy message, the knowledge, or a shared channel.
@@ -99,7 +100,7 @@ facilio vibe deploy --no-source        # skip attaching the project source
 
 A step that older versions of this guide made mandatory is **gone**. Do not run it, do not chain it into a deploy, and do not suggest it:
 
-- **`facilio vibe git push` — REMOVED.** Source export is no longer a separate command. `deploy` attaches the project source itself (see below), so there is nothing to push. If you find it in an old README or a habit, treat it as stale.
+- **`facilio vibe git push` — RETIRED.** The CLI still lists it, but don't run it. Source export is no longer a separate command. `deploy` attaches the project source itself (see below), so there is nothing to push. If you find it in the CLI's help, an old README or a habit, treat it as stale.
 
 **A deploy is now just: update the knowledge files, test, build, then `facilio vibe deploy -m "…"`.** Hand over the preview URL once that succeeds. Never run `deploy` on its own to get past failing tests. See `references/testing.md`.
 

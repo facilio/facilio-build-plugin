@@ -44,7 +44,7 @@ npm install -g @facilio/cli@latest
 npm install @facilio/vibe-sdk@latest
 ```
 
-Verify: `facilio --version` must be **0.17.0 or newer** — the current release, and the one these skills are written against. What each release added, so you know what an older CLI is missing:
+Verify: `facilio --version` must be **0.19.0 or newer** — the release these skills are written against. What each release added, so you know what an older CLI is missing:
 
 | CLI | Adds |
 |-----|------|
@@ -53,9 +53,11 @@ Verify: `facilio --version` must be **0.17.0 or newer** — the current release,
 | 0.14.0 | `facilio vibe pull` / `facilio vibe knowledge pull` — an app's deployed source and knowledge back |
 | 0.15.0 | `app list` / `app get` show each app's project (own / shared) and who can open it |
 | 0.16.0 | `facilio vibe share-link` — a one-time link that opens the app signed in as you |
-| **0.17.0** | `app create --category … --pwa`, `app update` (category, `--pwa` / `--no-pwa`), `app categories` |
+| 0.17.0 | `app create --category … --pwa`, `app update` (category, `--pwa` / `--no-pwa`), `app categories` |
+| 0.18.0 | `facilio vibe payments` — an app's payment settings, transactions and payment handler |
+| **0.19.0** | `facilio vibe function run --prod` — run the published copy of a function |
 
-If it is still older after a clean install, npm's registry mirror is lagging: install the version explicitly with `npm install -g @facilio/cli@0.17.0` (or whatever `npm view @facilio/cli version` reports, if newer).
+If it is still older after a clean install, npm's registry mirror is lagging: install the version explicitly with `npm install -g @facilio/cli@0.19.0` (or whatever `npm view @facilio/cli version` reports, if newer).
 
 ## Keep it up to date (do this first)
 
@@ -65,14 +67,16 @@ Older CLI/SDK versions are missing commands (`facilio vibe db`, `facilio vibe fu
 npm cache clean --force               # ALWAYS first — avoid stale cached version info
 npm view @facilio/cli version         # latest published CLI
 npm view @facilio/vibe-sdk version    # latest published SDK
-facilio --version                     # what you have installed (needs ≥ 0.17.0)
+facilio --version                     # what you have installed (needs ≥ 0.19.0)
 
 npm install -g @facilio/cli@latest    # upgrade the CLI
 npm install @facilio/vibe-sdk@latest  # upgrade the SDK in the project
 facilio --version                     # confirm the upgrade landed
 ```
 
-`npm view` can trail a fresh release by a while even after clearing the cache (the registry's summary is served from a CDN). If `facilio --version` is still below 0.17.0 after the steps above, pin it: `npm install -g @facilio/cli@0.17.0`.
+`npm view` can trail a fresh release by a while even after clearing the cache (the registry's summary is served from a CDN). If `facilio --version` is still below 0.19.0 after the steps above, pin it: `npm install -g @facilio/cli@0.19.0`.
+
+**With nvm, each Node version has its own global CLI.** Switch to Node 20 or newer first (`nvm use 20`, or any newer one installed), then install. An `EBADENGINE` warning means the CLI went onto an older Node: switch and install again. Leave the user's default Node as it is; other projects may need it.
 
 ## Global-install permission errors
 
@@ -139,7 +143,8 @@ The `facilio` CLI is identical across Claude Code, Cowork, Cursor, and Codex —
 | Logged out at the start of a Cowork session | Ephemeral sandbox didn't persist `~/.facilio` | Re-run `facilio login`; check with `facilio whoami` first |
 | `curl \| bash` blocked (corporate Linux) | Locked-down network | Use `fnm` tarball or a direct Node binary (§0 fallbacks) |
 | Version lookup shows an old release | Stale npm cache | `npm cache clean --force` before `npm view` |
-| Still below 0.17.0 after a clean `@latest` install | Registry summary lagging a fresh release | `npm install -g @facilio/cli@0.17.0` (exact version) |
+| Still below 0.19.0 after a clean `@latest` install | Registry summary lagging a fresh release | `npm install -g @facilio/cli@0.19.0` (exact version) |
+| `EBADENGINE … required: { node: '>=20' }`, or the version goes back to an old one after switching Node | The CLI was installed under another Node version | `node -v`; `nvm use` Node 20 or newer, then `npm install -g @facilio/cli@latest` |
 | `app create` / `app update` rejects `--category` or `--pwa`; `app categories` "unknown command" | CLI older than 0.17.0 | Update the CLI as above |
 | `facilio vibe share-link` "unknown command" | CLI older than 0.16.0 | Update the CLI as above |
 | `deploy` prints no `Knowledge: …` line / never asks for knowledge | CLI older than 0.12.1 | `npm cache clean --force && npm install -g @facilio/cli@latest`, then check `facilio --version` |

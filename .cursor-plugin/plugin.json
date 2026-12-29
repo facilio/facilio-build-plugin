@@ -1,7 +1,7 @@
 {
   "name": "facilio-build",
   "displayName": "Facilio Build",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "description": "Facilio Build — build and ship custom Facilio Vibe apps from Cursor (functions, database, scheduled jobs, connections, multi-account management) and place them on Facilio screens as Connected Apps. All Facilio data access is discovered with the `facilio connections` CLI and runs in the app's server functions — no MCP server required.",
   "author": {
     "name": "Facilio",

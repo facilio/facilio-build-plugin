@@ -2,7 +2,7 @@
 name: build-custom-filter
 description: "Make a Vibe app a Facilio connected app CUSTOM FILTER: a pill on a list view or dashboard tab that opens the app's picker and narrows lists, reports and cards. Enforces the two actions Facilio calls by exact slug, `resolve` and `defaults`, their contract, the picker (`filter.apply`) and `custom_filter` / `dashboard_custom_filter` widgets. Trigger on 'custom filter', 'filter a list view by my app', 'dashboard tab filter', `CUSTOM_FILTER`, `connectedAppCustomFilter`."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 > A custom filter is three pieces that must agree: **two connection actions named exactly `resolve` and `defaults`**, a **picker page** shown in the filter popover, and a **`custom_filter` / `dashboard_custom_filter` widget** that places the filter on a list view or dashboard tab. Facilio calls the actions server-side by slug — any other name, and the filter fails with "its app didn't respond".

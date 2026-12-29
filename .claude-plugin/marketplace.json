@@ -9,7 +9,7 @@
     {
       "name": "facilio-build",
       "displayName": "Facilio Build",
-      "version": "0.14.0",
+      "version": "0.14.1",
       "description": "Facilio Build — AI agent skills to build custom business apps on top of the Facilio CMMS (server functions, an app-private database, scheduled jobs, connections) and place them on Facilio screens as Connected Apps. All data access flows through the `facilio connections` CLI and the `@facilio/vibe-sdk` — no MCP server.",
       "category": "development",
       "tags": [

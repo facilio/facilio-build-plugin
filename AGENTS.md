@@ -23,7 +23,7 @@ The person asking is usually **not an engineer** — a customer-facing team memb
 
 The **entire** Facilio surface is the `facilio` CLI plus the `@facilio/vibe-sdk`:
 
-- `facilio vibe …` — build + deploy apps (deploy, app, db, function, jobs, webhooks, connection), set an app's category and Facilio Builds mobile listing (`app create --category … --pwa`, `app update`, CLI 0.17.0+), and get a deployed app's source and knowledge back (`pull`, `knowledge pull`, CLI 0.14.0+) when its code isn't here. **Use CLI 0.17.0 or newer.**
+- `facilio vibe …` — build + deploy apps (deploy, app, db, function, jobs, webhooks, connection), set an app's category and Facilio Builds mobile listing (`app create --category … --pwa`, `app update`, CLI 0.17.0+), and get a deployed app's source and knowledge back (`pull`, `knowledge pull`, CLI 0.14.0+) when its code isn't here. **Use CLI 0.19.0 or newer.**
 - `facilio connections …` — discover + run actions across Facilio and 1000+ connected apps.
 - Auth (`login` / `logout` / `whoami`) is shared across both.
 

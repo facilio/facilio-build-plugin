@@ -84,7 +84,7 @@ Codex reads root `AGENTS.md` as context and loads skills under `skills/`; `.code
 ```bash
 node -v                        # needs ≥ 20; the agent bootstraps it via nvm if missing
 npm cache clean --force                   # always first, so npm doesn't serve a stale version
-npm install -g @facilio/cli@latest        # the `facilio` CLI on PATH (needs 0.17.0+)
+npm install -g @facilio/cli@latest        # the `facilio` CLI on PATH (needs 0.19.0+)
 facilio login                  # OAuth2 device flow — the one browser-approve step
 ```
 

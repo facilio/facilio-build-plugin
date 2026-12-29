@@ -69,4 +69,4 @@ Most remaining excess comes from **repeating the same call**: refetch on every r
 - [ ] Secrets server-side; SQL parameterized; agent user least-privilege (public apps)
 - [ ] Client **and** function tests written for this change and **all passing** (`npm test`); changed functions smoke-run; write payloads `--dry-run`; deployed only through `npm test && npm run build && facilio vibe deploy`
 - [ ] Correct account confirmed; deployed to preview; user told to Publish
-- [ ] **The deploy printed `Attached source (…)`** — check for that line before handing over a preview URL; source attachment is best-effort and fails silently. Never run `facilio vibe git push` (removed).
+- [ ] **The deploy printed `Attached source (…)`** — check for that line before handing over a preview URL; source attachment is best-effort and fails silently. Never run `facilio vibe git push` (retired, though the CLI still lists it).

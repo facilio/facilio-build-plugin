@@ -221,17 +221,16 @@ Or in Setup: Connected Apps → the app → Widgets → Add Widget → **Custom 
 
 - One custom filter per view or tab. System views without an id can't take one.
 - Every `--link-name` you place must be in the handlers' allowed set (`WIDGETS` above).
-### CLI status (checked on `@facilio/cli` 0.13.0)
 
-Placing a custom filter from the CLI needs **no CLI change**, only a vibe-server that knows the two types. Until the CLI catches up, expect these gaps:
+### CLI status (checked on `@facilio/cli` 0.19.0)
 
-| What you see | Why | What to do |
-|--------------|-----|-----------|
-| `--type` help lists 14 surfaces, without `custom_filter` / `dashboard_custom_filter` | The help text is hard-coded | Pass the type anyway. The CLI sends `--type` to vibe-server unchanged and doesn't check it locally |
-| `widget create` fails with `unknown widget type 'custom_filter'` | vibe-server doesn't have the custom filter widget types yet | Place the widget from Setup (above) |
-| `widget list` shows a number in the TYPE column for a custom filter widget | The CLI maps the stored type number to a name from a fixed list of the 14 older surfaces | Find the widget by its link name or id. The number is the type |
-| `--entity-id` help says "module/record id" | The help predates custom filters | Use the **view id** for `custom_filter` and the **dashboard tab id** for `dashboard_custom_filter` |
-| `connection actions create --slug` | Already supported | Nothing to do |
+`widget create` places both filter types, but the CLI's help and list still know only the 14 older surfaces:
+
+| What you see | What to do |
+|--------------|-----------|
+| `--type` help lists 14 surfaces, without `custom_filter` / `dashboard_custom_filter` | Pass the type anyway: the CLI sends it to the server unchanged |
+| `widget list` shows a number in the TYPE column for a custom filter widget | Expected: the number is the type. Find the widget by its link name or id |
+| `--entity-id` help says "module/record id" | Use the **view id** for `custom_filter` and the **dashboard tab id** for `dashboard_custom_filter` |
 
 ## Common Errors
 
@@ -246,6 +245,5 @@ Placing a custom filter from the CLI needs **no CLI change**, only a vibe-server
 | List shows "Unable to fetch data" on every pick, and the action answers `{"value": null}` | The app isn't published, or was changed since; the connection runs the published copy | The user publishes in Vibe Studio; run `<app>.resolve` through the connection until it answers with conditions. Until then clear the filter, or remove the widget |
 | Group with no members shows every record | `filters` dropped for an empty group | Filter to nothing: `["-1"]` on a lookup field with operator 36, `["0"]` on `id` |
 | List shows "Unable to fetch data" when nothing should match | `["-1"]` sent on `id` with operator 9; the server escapes the minus sign and the query fails | Send `["0"]` |
-| `unknown widget type 'custom_filter'` | vibe-server older than the custom filter widget types (the CLI doesn't check types itself) | Use Setup → Connected Apps → Add Widget → Custom Filter until vibe-server is updated |
-| `widget list` TYPE column shows a number | CLI 0.13.0 names only the 14 older widget types | Expected for custom filter widgets; identify them by link name or id |
+| `unknown widget type 'custom_filter'` | This region's server is older than the custom filter widget types (the CLI doesn't check types itself) | Use Setup → Connected Apps → Add Widget → Custom Filter until it is updated |
 | Dashboard card or pivot not filtered | Only module reports, report tables, module cards and gauges support it | Use a module report or module card on that tab |
