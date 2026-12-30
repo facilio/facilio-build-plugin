@@ -2,14 +2,14 @@
 name: build-custom-filter
 description: "Make a Vibe app a Facilio connected app CUSTOM FILTER: a pill on a list view or dashboard tab that opens the app's picker and narrows lists, reports and cards. Enforces the two actions Facilio calls by exact slug, `resolve` and `defaults`, their contract, the picker (`filter.apply`) and `custom_filter` / `dashboard_custom_filter` widgets. Trigger on 'custom filter', 'filter a list view by my app', 'dashboard tab filter', `CUSTOM_FILTER`, `connectedAppCustomFilter`."
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 > A custom filter is three pieces that must agree: **two connection actions named exactly `resolve` and `defaults`**, a **picker page** shown in the filter popover, and a **`custom_filter` / `dashboard_custom_filter` widget** that places the filter on a list view or dashboard tab. Facilio calls the actions server-side by slug — any other name, and the filter fails with "its app didn't respond".
 
 ## How It Works
 
-1. **Check the building blocks.** The app is deployed (`build-basics`), its function is **built** (`build-functions`), the connected-app addon is on (`build-connected-app-setup`), and the app is exposed as a connection (`build-connection`). Confirm the target account first (`build-accounts`).
+1. **Check the building blocks.** The connected-app addon is on, turned on before the build for a new app (`build-connected-app-setup`), the app is deployed (`build-basics`), its function is **built** (`build-functions`), and the app is exposed as a connection (`build-connection`). Confirm the target account first (`build-accounts`).
 2. **Write one function with two handlers, `resolve` and `defaults`**, returning exactly the shapes in `references/custom-filter-basics.md`. `resolve` turns a stored value (a group id) into field conditions; `defaults` gives the value a view or tab opens with. Both are read-only. Cover both handlers with tests through the `@facilio/studio-functions` stand-in before deploying (`build-basics` → `references/testing.md`).
 3. **Register the actions with explicit slugs** — `--slug resolve` and `--slug defaults`, `--type read`, real input/output schemas. Never let the server derive the slug. Then run `facilio vibe connection actions list` and check the SLUG column shows exactly `resolve` and `defaults`, and run both handlers with `facilio vibe function run` and real params.
 4. **Check the connection slug equals the connected app's link name.** Facilio runs `<connected app link name>.resolve`. If the two differ, every filter fails.

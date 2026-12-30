@@ -2,7 +2,7 @@
 name: build-app
 description: "Build custom business apps on Facilio for customer-facing teams, forward-deployed engineers, and business users — turn a plain request like 'build me a custom app in Facilio', 'build me a vibe app', 'build a vibe for X', 'I need an app that…', or 'make me a tool for…' into a working, deployed app. Covers the whole lifecycle: scaffold, read/write live Facilio CMMS data and 1000+ connected apps, an app database, server functions, scheduled jobs, incoming webhooks, LLM agents, file uploads, payments (card, UPI, wallets), and deploy. The entire surface is the `facilio` CLI (`facilio vibe …` + `facilio connections …`) plus the `@facilio/vibe-sdk` — there is NO MCP server. START HERE for any 'build an app' request; route to the most specific build-* skill for each piece."
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # Facilio Vibe — build custom apps on Facilio
@@ -41,6 +41,7 @@ Facilio Vibe lets you author a static web app in **any language or framework**, 
 
 1. **Pre-flight** — Confirm the CLI is installed and the user is logged in (`facilio whoami`). If setup is incomplete, load `build-basics` and fix it yourself. Never create `vibe.json` by hand when a command can — check the working dir for it first.
    - **Changing an existing app that isn't here?** If the user wants a change to an app whose project isn't in the working dir (no `vibe.json` for it), or the local copy may be behind what was deployed, **pull before you edit — never rebuild it from scratch or from memory.** Find its linkName (`facilio vibe app list`), then: `facilio vibe knowledge pull --app <linkName>` and read it (what the app is for, its requirements, how it's built, its tests); `facilio vibe pull --app <linkName>` for a signed URL (15 min) to the latest deploy's source — what preview serves — and download and extract it yourself into an **empty** folder, then `npm install`. Both need CLI **0.14.0+** and only print; you do the downloading. Don't unzip over a project with local changes without checking — the zip overwrites files and deletes none. Edit, test and deploy from that folder as usual. See `build-basics` → `references/cli.md` → *Pull*.
+   - **Asked for a connected app, or an app on a Facilio screen?** Load `build-connected-app` now and follow its order: create the app, register it with `facilio vibe app connect`, then build.
 2. **Route** — Match each piece of the work to the most specific skill in the table below and load only that skill.
 3. **Discover before you code** — For anything that touches Facilio data, load `build-connections` and run the search → schemas → execute loop to get real slugs/shapes, then write the function handler that calls the action (`build-functions`) before the UI that calls the handler.
 4. **Load lazily** — Read only the single reference file the current step needs. Do not preload multiple skills.

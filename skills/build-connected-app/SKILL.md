@@ -2,12 +2,12 @@
 name: build-connected-app
 description: "Put an app inside Facilio as a Connected App, including one built with Vibe: choose where it appears, register it, place it and wire the Facilio side (custom buttons, layouts, fields). Use for any request to show an app on a Facilio screen. Trigger on 'build a connected app', 'show my vibe app on a work order or asset', 'open my app from a button', 'add a tab / panel / dashboard tile / PDF template / top bar icon / home page for my app', 'filter a list with my app', 'add a widget to a connected app', 'publish connected app', `facilio vibe app connect`, `facilio vibe app widget`, `facilio-connected-apps`, `facilio-customization`. Vibe apps use the `facilio vibe app` commands; other apps use the `facilio connections` CLI to create, write files, deploy to sandbox and publish."
 metadata:
-  version: "0.5.1"
+  version: "0.6.0"
 ---
 
 > Apart from the Vibe commands in the Vibe workflow, everything here runs through **`facilio connections`** against two connections: **`facilio-connected-apps`** (the app, its files, widgets, variables, connectors, deploy/publish) and **`facilio-customization`** (the module, fields, forms, rules, buttons, page layouts the app plugs into). No MCP server, no guessed URLs. Slugs and payloads evolve — **rediscover every time**.
 
-> **Works with the Vibe skills.** The other `build-*` skills in this plugin, starting from `build-app`, build and deploy a Vibe app; this skill registers it, decides where it appears in Facilio and wires the Facilio side (custom buttons, layouts, fields). **First decide which kind of app it is** — the two follow different steps.
+> **Works with the Vibe skills.** The other `build-*` skills in this plugin, starting from `build-app`, build and deploy a Vibe app; this skill registers it before the build, decides where it appears in Facilio and wires the Facilio side (custom buttons, layouts, fields). **First decide which kind of app it is** — the two follow different steps.
 
 ## Rules
 
@@ -30,14 +30,20 @@ If it isn't clear, ask. Picking wrong creates a second connected app for the sam
 
 ## Vibe workflow
 
-The Vibe skills build and deploy the app. This skill registers it, picks the type and id, and does the step that makes it show.
+**Connected app first, code second.** Create the app, register it as a connected app, and only then build it. Registering needs no deploy, and a blocked registration (no Preview Environment, no access) then shows up before any work is done.
 
-1. **Pick the widget type.** Map the request to a type with `references/widget-surfaces.md`, and read its *To make it show* column now: some types need a Setup step or can't be used yet, and the user should know before anything is built. Ask which module, view, form, dashboard or application it belongs to if the request doesn't say.
-2. **Build and deploy** the app with the Vibe skills, starting from `build-app` (`facilio vibe deploy`). Give the page that will be embedded its own route, and read *Calls the page must make* and *Where the page finds its record* in `references/widget-surfaces.md` before writing it. `facilio vibe app create` asks for a logo and an output folder even when the name is given, and waits; in a shell nobody types into, run `echo | facilio vibe app create --name "<name>" --description "<text>" --logo ""` (Enter accepts `dist`).
-3. **Register it once** with `facilio vibe app connect`. **One-way: it can't be turned off**, so confirm the app and account first. It creates the connected app and points it at the Vibe preview and production URLs.
+1. **Pick the widget type.** Map the request to a type with `references/widget-surfaces.md`, and read its *To make it show* column now: some types need a Setup step or can't be used yet, and the user should know before anything is created. Ask which module, view, form, dashboard or application it belongs to if the request doesn't say.
+2. **Create the app and register it, before writing any code.** Registering is **one-way: it can't be turned off**, and it leaves a connected app in the org even if the build is dropped. So get one yes to the app name, the account and the registration (put it in the plan you confirm), then run both:
+   ```bash
+   echo | facilio vibe app create --name "<name>" --description "<text>" --logo "" &&
+     facilio vibe app connect
+   ```
+   `app create` asks for an output folder and waits; the `echo |` accepts `dist`. Add `--category` and `--pwa` as `build-basics` says. Keep the `&&`: `app connect` registers whatever app `vibe.json` names, so it must not run after a failed create. For an app that already exists, skip `app create`; if it is already registered, `app connect` changes nothing and prints its details. It points the connected app at the Vibe preview and production URLs, which start working at the first deploy and the first publish.
+   **If `app connect` fails, stop and tell the user; don't start building.** Go on without it only if they say so.
    - "Preview Environment is disabled" → an admin picks one in Facilio Setup > Preview Environment, then run it again.
    - "No access to app '…' for this user" → usually the Preview Environment is a sandbox where this user lacks that application. An admin gives them access there, or picks the live org instead. Picking the live org affects every preview in the org, and previews then use live data, so it is the admin's choice.
-4. **Do the same-org check** (below), then look up the `entityId`. Never use an id from another org.
+3. **Do the same-org check** (below), then look up the `entityId`. Never use an id from another org.
+4. **Build and deploy** the app with the Vibe skills, starting from `build-app` (`facilio vibe deploy`); the app exists already, so don't create it again. Give the page that will be embedded its own route, and read *Calls the page must make* and *Where the page finds its record* in `references/widget-surfaces.md` before writing it.
 5. **Create the widget:** `facilio vibe app widget create "<name>" --type <type> --entity-id <id> --resource-path "<route>" --link-name <name>`. Leave out `--entity-id` for `web_tab`, `dashboard_widget`, `custom_button` and `app_hook`. Skip this step for `summary_header_info` (the user adds it in Setup) and `view_background` (nothing shows it). For `custom_filter` and `dashboard_custom_filter`, have the user **publish first**: placed earlier, picking a value breaks the list for anyone who tries it. Update with `--id`, always repeating `--link-name`. Check with `facilio vibe app widget list`. Remove one with `facilio vibe app widget delete <id>`: permanent, so ask first, and take away its menu tab, button or tile as well.
 6. **Make it show.** Do the type's step from `references/widget-surfaces.md` (menu tab, page tab, dashboard tile, button, PDF template, hook). If it is a Setup step, give the user the exact screen. **A created widget is not a finished one.**
 7. **Test, then go live when the user says so.** In the live org Facilio opens the app's **production** URL, so nothing shows there until the user clicks **Publish** in Vibe Studio or the Facilio Build page. `facilio vibe deploy --prod` doesn't publish. To check the widget in the live org **before** publishing, the user opens a real page of the application with `?sandbox=true` added to its address (a list such as `…/maintenance/asset/assets?sandbox=true`): that browser then opens the preview copy of every connected app, for that user only, until they open a page with `?sandbox=false`. The preview copy still reads and writes live records. Filters can't be checked this way: Facilio calls their published copy. If it was registered in a sandbox org, the widget reaches production with the sandbox-to-production package push; check there that the step 6 change arrived too.
@@ -48,7 +54,7 @@ The Vibe skills build and deploy the app. This skill registers it, picks the typ
 - `create-connected-app-file`, `deploy-connected-app-to-sandbox`, `publish-connected-app`: Vibe hosts and releases the app.
 - `set-connected-app-widget` or `delete-connected-app-widget`: `facilio vibe app widget create` / `delete` works in the org the app was registered in and checks that the widget belongs to this app. The connection may reach a different org, where the same id can be another app.
 
-**Same-org check.** A Vibe app is registered in the org's *Preview Environment*, which can be a sandbox org, while a connection works in the org it is signed in to. Right after `app connect`, run `facilio-connected-apps.list-connected-apps` and confirm that this app's link name is there with the same id. If it isn't, stop: tell the user the connection reaches a different org, and have them either sign the connections in to that org or do steps 4 and 6 in its Setup.
+**Same-org check.** A Vibe app is registered in the org's *Preview Environment*, which can be a sandbox org, while a connection works in the org it is signed in to. Right after `app connect`, run `facilio-connected-apps.list-connected-apps` and confirm that this app's link name is there with the same id. If it isn't, stop: tell the user the connection reaches a different org, and have them either sign the connections in to that org or do steps 5 and 6 in its Setup.
 
 ## Workflow (apps not built with Vibe)
 

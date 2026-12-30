@@ -206,7 +206,7 @@ if (/[?&#]capp_id=/.test(location.search + location.hash)) {
 **Only after the app is published** and both actions answer through the connection. Placed earlier, the pill and picker open, but picking a value breaks the list for anyone who tries it.
 
 ```bash
-facilio vibe app connect                                   # connected-app addon, once (irreversible)
+facilio vibe app connect                                   # already run before the build; changes nothing the second time
 
 facilio vibe app widget create "Building Group" --type custom_filter \
   --entity-id <viewId> --resource-path "/#/picker" --link-name buildinggroup

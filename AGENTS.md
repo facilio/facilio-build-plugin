@@ -67,7 +67,7 @@ Before starting a task, load the most specific matching skill from `skills/`:
 | Scheduled automation | `skills/build-jobs/` |
 | Incoming webhooks — another system POSTs to a token-secured URL that runs a function handler (CLI v0.11.0+), `facilio vibe webhooks` | `skills/build-webhooks/` |
 | Expose the app's logic as a Facilio connection (CLI v0.7.0+) | `skills/build-connection/` |
-| Run the app's UI natively inside Facilio as a Connected App (`facilio vibe app connect` or the Studio toggle) | `skills/build-connected-app-setup/` |
+| Run the app's UI natively inside Facilio as a Connected App: register it with `facilio vibe app connect` (or the Studio toggle) before building | `skills/build-connected-app-setup/` |
 | Choose where a Connected App appears in Facilio (widget type, ids, custom button) — then place a Vibe app with `facilio vibe app widget` | `skills/build-connected-app/` |
 | Make the app a filter on a Facilio list view or dashboard tab (connected app custom filter) — `resolve` / `defaults` actions with exact slugs, picker page, `custom_filter` / `dashboard_custom_filter` widgets | `skills/build-custom-filter/` |
 | LLM agents in an app — check `facilio-ai-studio` `agent-list` first, `facilio vibe agent` (CLI v0.9.0+), `vibe.executeAgent`, stateful memory, structured output | `skills/build-ai-agents/` |

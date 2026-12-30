@@ -22,15 +22,15 @@ All commands: `facilio connections execute <slug> --params '<json>'` (discover s
 Link the connection (`facilio connections link <slug>`), then `set-connected-app-connector` `{"connectedAppId":…,"connectorId":…}`. Secrets via `set-connected-app-variable` with `visibility` set deliberately.
 
 ## E. Vibe app opened by a custom button on work orders
-1. `facilio vibe deploy`, then `facilio vibe app connect` (one-way, so confirm first).
-2. `facilio-connected-apps.list-connected-apps` → find the app by link name and note `connectedAppId`. Not listed → the connection is in another org: stop (see *Same-org check* in `SKILL.md`).
+1. `facilio vibe app create`, then `facilio vibe app connect` before any code (one-way, so confirm first).
+2. `facilio-connected-apps.list-connected-apps` → find the app by link name and note `connectedAppId`. Not listed → the connection is in another org: stop (see *Same-org check* in `SKILL.md`). Then build the app and run `facilio vibe deploy`.
 3. `facilio vibe app widget create "WO Helper" --type custom_button --resource-path "/#/helper" --link-name wohelper` → note the widget `id`. `facilio vibe app widget list` shows it again.
 4. `facilio-customization.create-custom-button` `{"moduleName":"workorder","name":"Open Helper","positionType":1,"buttonType":2,"config":{"actionType":"Connected App","appId":<connectedAppId>,"widgetId":<id>}}`.
    On a list instead of a record page: `positionType` 2, 3 or 4 plus `"viewIds":[<viewId>,…]` from `facilio-customization.list-views`.
 5. User tests it, and publishes from Vibe Studio or the Facilio Build page. If the app was registered in the live org, Facilio opens the production URL there: publish first, or check the preview copy with `?sandbox=true` (step 7 of the Vibe workflow in `SKILL.md`).
 
 ## F. Vibe app as a tab on the asset page
-1. `deploy`, `app connect` and the same-org check, as in E steps 1 and 2.
+1. Create, connect, same-org check, build and `deploy`, as in E steps 1 and 2.
 2. `facilio-connected-apps.list-connected-app-modules` → asset module id.
 3. `facilio vibe app widget create "Asset Insights" --type summary_page --entity-id <moduleId> --resource-path "/#/asset" --link-name assetinsights`.
 4. `facilio-customization.list-page-layouts` `{"moduleName":"asset","appId":<appId>}` → the page the record really uses: the first by `sequenceNumber` that has no condition or whose condition it meets, which may not be the default one.
@@ -38,6 +38,6 @@ Link the connection (`facilio connections link <slug>`), then `set-connected-app
 6. In the app, read the current record from the host bridge (`initConnectedApp()` → `context.id`; the record's fields are at the top level on a tab), not from the URL. Other types differ: *Where the page finds its record* in `widget-surfaces.md`.
 
 ## G. Vibe app as a page in the menu
-1. `deploy`, `app connect` and the same-org check, as in E steps 1 and 2.
+1. Create, connect, same-org check, build and `deploy`, as in E steps 1 and 2.
 2. `facilio vibe app widget create "SLA Scorecard" --type web_tab --resource-path "/#/scorecard" --link-name slascorecard` (no `--entity-id`) → widget `id`.
 3. Create the tab and put it in a group: *Menu tab for `WEB_TAB`* in `widget-surfaces.md`.

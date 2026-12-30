@@ -50,6 +50,8 @@ Sketch the app in plain terms — the pages, what data it shows, what it does �
 
 Work through the pieces, loading the matching skill for each. Do this without asking permission for each step:
 
+- **Connected app? Register it before you build.** When the user asks for a connected app, or wants the app on a Facilio screen, load `build-connected-app` and follow its Vibe workflow: create the app, run `facilio vibe app connect`, then build. Registering can't be undone, so say so in the plan you confirm in step 3.
+
 - **Scaffold** the app and create it (`facilio vibe app create`) **with a category** — `--category <value>` from `facilio vibe app categories`, matched to what the app is for (a technicians' app → `field_service`, a work-order tool → `maintenance`) — and **`--pwa` when it's for phones** (field staff, "mobile", "PWA"), which lists it in the Facilio Builds mobile app. Then give it its branding with `facilio vibe app logo <file>` and `facilio vibe app thumbnail <file>` — `app create` sets neither → `build-basics`. A phone app also needs a phone-ready front-end (manifest, safe areas, Back, theme) → `build-frontend` → `references/pwa-mobile.md`.
 - **Build the front-end as a Vite project** (React 19 by default) for a new app, not a single-file HTML page. If the user brings an **existing single-file HTML Connected App**, keep that structure. Load `build-frontend` and apply it in implementation mode for components, state, FDS/DSM usage, accessibility, and security.
 - **Discover the data (start here) — connections is the backbone.** For anything touching Facilio or another system, find the real actions with `facilio connections search / schemas / execute` before writing code, then write a function handler per screen that calls those actions (`callAction`, `build-functions`) and drive the UI from `vibe.executeFunction` → `build-connections`. Never guess. (e.g. a work-order board = a `board` handler returning live work orders from a CMMS action or a FOQL query, not a local table.)
@@ -124,6 +126,6 @@ Use these to map a vague request to a concrete app.
 If the ask isn't really "build an app," point to the right tool instead of over-building:
 - *"Just show me the numbers / a chart / a KPI board"* → a dashboard (not a Vibe app).
 - *"Sync / integrate X with Facilio on a schedule"* → an integration app (a Vibe app, but a distinct pattern — sync engine + state + control page).
-- *"Run my whole app inside Facilio"* → enable it as a Connected App (see `build-connected-app-setup`). *"Put a small panel inside an existing Facilio screen"* → that's a Connected App widget (see `build-connected-app`).
+- *"Run my whole app inside Facilio"* → register it as a Connected App, before building when the app is new (see `build-connected-app-setup`). *"Put a small panel inside an existing Facilio screen"* → that's a Connected App widget (see `build-connected-app`).
 
 If it's ambiguous ("I need something for inspections" — full app? dashboard? embedded panel?), ask **one** focused question before building.
